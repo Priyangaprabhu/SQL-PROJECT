@@ -1,0 +1,50 @@
+-- Student Management System (Simple SQL Project)
+
+-- 1. Create Database
+CREATE DATABASE StudentDB;
+
+-- 2. Use the database
+USE StudentDB;
+
+-- 3. Create Table
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT,
+    department VARCHAR(50),
+    marks INT
+);
+
+-- 4. Insert Records
+INSERT INTO Students VALUES
+(1, 'Priya', 20, 'Computer Science', 85),
+(2, 'Arun', 22, 'Electronics', 78),
+(3, 'Kavya', 19, 'Information Technology', 92),
+(4, 'Rahul', 21, 'Mechanical', 67);
+
+-- 5. Show all students
+SELECT * FROM Students;
+
+-- 6. Find students with marks > 80
+SELECT name, marks 
+FROM Students 
+WHERE marks > 80;
+
+-- 7. Count total students
+SELECT COUNT(*) AS total_students 
+FROM Students;
+
+-- 8. Find highest marks
+SELECT name, marks 
+FROM Students 
+ORDER BY marks DESC 
+LIMIT 1;
+
+-- 9. Update a student's marks
+UPDATE Students 
+SET marks = 90 
+WHERE student_id = 4;
+
+-- 10. Delete a student
+DELETE FROM Students 
+WHERE student_id = 2;
